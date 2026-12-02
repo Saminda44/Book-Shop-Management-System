@@ -40,7 +40,7 @@ src/bookshop/
 ## 🚀 Getting started
 
 1. Install a **JDK**, **NetBeans** and **MySQL**.
-2. Create the bookshop database in MySQL and set your connection details in `src/bookshop/database/MySQL.java`.
+2. Create the `bookshop` database in MySQL and set the `BOOKSHOP_DB_USER`, `BOOKSHOP_DB_PASSWORD` and (optionally) `BOOKSHOP_DB_NAME` environment variables. Credentials are never stored in the code.
 3. Open the project in NetBeans and add the libraries: MySQL Connector/J, MigLayout, JCalendar and Timing Framework.
 4. Build and run the project from NetBeans.
 

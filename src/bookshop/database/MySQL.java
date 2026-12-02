@@ -8,9 +8,15 @@ import java.sql.Statement;
 public class MySQL {
 
     private static Connection connection;
-    private static final String USERNAME = "root";
-    private static final String PASSWORD = "12345";
-    private static final String DATABASE = "bookshop";
+    // Connection settings come from environment variables so no credentials live in source code.
+    private static final String USERNAME = envOrDefault("BOOKSHOP_DB_USER", "root");
+    private static final String PASSWORD = envOrDefault("BOOKSHOP_DB_PASSWORD", "");
+    private static final String DATABASE = envOrDefault("BOOKSHOP_DB_NAME", "bookshop");
+
+    private static String envOrDefault(String name, String fallback) {
+        String value = System.getenv(name);
+        return (value == null || value.isEmpty()) ? fallback : value;
+    }
 
     private static Statement createConnection() throws Exception {
         if (connection == null) {
